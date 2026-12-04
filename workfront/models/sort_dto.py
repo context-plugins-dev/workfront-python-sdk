@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.direction1 import Direction1OrStr
+from .enums.direction_sort_dto import DirectionSortDtoOrStr
 
 
 class SortDto(SdkBaseModel):
@@ -13,10 +13,10 @@ class SortDto(SdkBaseModel):
     field_id: str = Field(alias="fieldId")
     """ID or alias of the field to sort by"""
 
-    direction: Optional[Direction1OrStr] = UNSET
+    direction: Optional[DirectionSortDtoOrStr] = UNSET
     """Sort direction (asc or desc). Defaults to asc if omitted."""
 
 
 class SortDtoDict(TypedDict):
     field_id: str
-    direction: NotRequired[Direction1OrStr]
+    direction: NotRequired[DirectionSortDtoOrStr]

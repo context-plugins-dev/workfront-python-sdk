@@ -7,7 +7,7 @@ from ..core import UNSET, Optional, SdkBaseModel
 from .enums.type import TypeOrStr
 from .field_attachment_options_dto import FieldAttachmentOptionsDto, FieldAttachmentOptionsDtoDict
 from .field_date_options_dto import FieldDateOptionsDto, FieldDateOptionsDtoDict
-from .field_dto1 import FieldDto1, FieldDto1Dict
+from .field_dto_variant_cavycu import FieldDtoVariantCavycu, FieldDtoVariantCavycuDict
 from .field_formula_options_dto import FieldFormulaOptionsDto, FieldFormulaOptionsDtoDict
 from .field_lookup_options_dto import FieldLookupOptionsDto, FieldLookupOptionsDtoDict
 from .field_metadata_dto import FieldMetadataDto, FieldMetadataDtoDict
@@ -15,8 +15,8 @@ from .field_number_options_dto import FieldNumberOptionsDto, FieldNumberOptionsD
 from .field_option_dto import FieldOptionDto, FieldOptionDtoDict
 from .field_reference_options_dto import FieldReferenceOptionsDto, FieldReferenceOptionsDtoDict
 from .field_user_options_dto import FieldUserOptionsDto, FieldUserOptionsDtoDict
-from .user_reference_dto1 import UserReferenceDto1, UserReferenceDto1Dict
-from .user_reference_dto3 import UserReferenceDto3, UserReferenceDto3Dict
+from .user_reference_dto_field_dto import UserReferenceDtoFieldDto, UserReferenceDtoFieldDtoDict
+from .user_reference_dto_variant_jdvawb import UserReferenceDtoVariantJdvawb, UserReferenceDtoVariantJdvawbDict
 
 
 class FieldDto(SdkBaseModel):
@@ -25,13 +25,13 @@ class FieldDto(SdkBaseModel):
     id: Optional[str] = UNSET
     """Unique identifier of the field"""
 
-    created_by: Optional[UserReferenceDto3] = Field(default=UNSET, alias="createdBy")
+    created_by: Optional[UserReferenceDtoVariantJdvawb] = Field(default=UNSET, alias="createdBy")
     """User who created this entity"""
 
     created_at: Optional[str] = Field(default=UNSET, alias="createdAt")
     """Date/time when this entity was created"""
 
-    updated_by: Optional[UserReferenceDto1] = Field(default=UNSET, alias="updatedBy")
+    updated_by: Optional[UserReferenceDtoFieldDto] = Field(default=UNSET, alias="updatedBy")
     """User who last updated this entity"""
 
     updated_at: Optional[str] = Field(default=UNSET, alias="updatedAt")
@@ -50,7 +50,7 @@ class FieldDto(SdkBaseModel):
     description: Optional[str] = UNSET
     """Description of the field. Maximum 512 characters."""
 
-    linked_field: Optional[FieldDto1] = Field(default=UNSET, alias="linkedField")
+    linked_field: Optional[FieldDtoVariantCavycu] = Field(default=UNSET, alias="linkedField")
     """Linked field for reference and lookup fields"""
 
     options: Optional[list[FieldOptionDto]] = UNSET
@@ -95,15 +95,15 @@ class FieldDto(SdkBaseModel):
 
 class FieldDtoDict(TypedDict):
     id: NotRequired[str]
-    created_by: NotRequired[UserReferenceDto3Dict]
+    created_by: NotRequired[UserReferenceDtoVariantJdvawbDict]
     created_at: NotRequired[str]
-    updated_by: NotRequired[UserReferenceDto1Dict]
+    updated_by: NotRequired[UserReferenceDtoFieldDtoDict]
     updated_at: NotRequired[str]
     alias: NotRequired[str]
     display_name: NotRequired[str]
     type_: NotRequired[TypeOrStr]
     description: NotRequired[str]
-    linked_field: NotRequired[FieldDto1Dict]
+    linked_field: NotRequired[FieldDtoVariantCavycuDict]
     options: NotRequired[list[FieldOptionDtoDict]]
     default_options: NotRequired[list[str]]
     date_options: NotRequired[FieldDateOptionsDtoDict]

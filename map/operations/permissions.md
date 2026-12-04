@@ -12,8 +12,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_access_request(resource_type: str, resource_id: str, *, body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `resource_type`, `resource_id`
 - **Params**: `resource_type` — path `resourceType` · `resource_id` — path `resourceId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, CreateAccessRequestErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], CreateAccessRequestErrorBody]`
 - **Error**: `CreateAccessRequestErrorBody` — **Case A (typed)**
 - **Error arms**: `V2ProblemDetail` [400, 401, 403, 500] · `RawError` [anything unmapped]
 

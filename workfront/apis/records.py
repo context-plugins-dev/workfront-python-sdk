@@ -1624,7 +1624,9 @@ class RecordsWithRawResponse(BaseRawResponse[RawClient, Server]):
             url_template=self._server.default("/v2/record-types/{recordTypeId}/records"),
             path_params=[param[str]("recordTypeId", record_type_id)],
             query_params=[
-                param[int | None]("page", page), param[int | None]("size", size), param[list[str] | None]("sort", sort)
+                param[int | None]("page", page),
+                param[int | None]("size", size),
+                param[list[str] | None]("sort", sort),
             ],
             decoder=json_decoder[PageRecordDto],
             error_mapper=get_records_by_record_type_error_mapper,
@@ -2311,7 +2313,9 @@ class AsyncRecordsWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
             url_template=self._server.default("/v2/record-types/{recordTypeId}/records"),
             path_params=[param[str]("recordTypeId", record_type_id)],
             query_params=[
-                param[int | None]("page", page), param[int | None]("size", size), param[list[str] | None]("sort", sort)
+                param[int | None]("page", page),
+                param[int | None]("size", size),
+                param[list[str] | None]("sort", sort),
             ],
             decoder=async_json_decoder[PageRecordDto],
             error_mapper=get_records_by_record_type_error_mapper,

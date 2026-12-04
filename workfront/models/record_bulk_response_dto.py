@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.status1 import Status1OrStr
+from .enums.status_record_bulk_response_dto import StatusRecordBulkResponseDtoOrStr
 from .record_bulk_request_error_dto import RecordBulkRequestErrorDto, RecordBulkRequestErrorDtoDict
 from .record_bulk_result_item_dto_object import RecordBulkResultItemDtoObject, RecordBulkResultItemDtoObjectDict
 
@@ -12,7 +12,7 @@ from .record_bulk_result_item_dto_object import RecordBulkResultItemDtoObject, R
 class RecordBulkResponseDto(SdkBaseModel):
     """Response envelope for V2 bulk record operations."""
 
-    status: Optional[Status1OrStr] = UNSET
+    status: Optional[StatusRecordBulkResponseDtoOrStr] = UNSET
     """Overall bulk operation status."""
 
     total: Optional[int] = UNSET
@@ -35,7 +35,7 @@ class RecordBulkResponseDto(SdkBaseModel):
 
 
 class RecordBulkResponseDtoDict(TypedDict):
-    status: NotRequired[Status1OrStr]
+    status: NotRequired[StatusRecordBulkResponseDtoOrStr]
     total: NotRequired[int]
     succeeded: NotRequired[int]
     failed: NotRequired[int]

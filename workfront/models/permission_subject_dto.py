@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.type1 import Type1OrStr
+from .enums.type_permission_subject_dto import TypePermissionSubjectDtoOrStr
 
 
 class PermissionSubjectDto(SdkBaseModel):
@@ -13,7 +13,7 @@ class PermissionSubjectDto(SdkBaseModel):
     id: str
     """Identifier of the subject"""
 
-    type_: Type1OrStr = Field(alias="type")
+    type_: TypePermissionSubjectDtoOrStr = Field(alias="type")
     """Type of the subject"""
 
     display_name: Optional[str] = Field(default=UNSET, alias="displayName")
@@ -22,5 +22,5 @@ class PermissionSubjectDto(SdkBaseModel):
 
 class PermissionSubjectDtoDict(TypedDict):
     id: str
-    type_: Type1OrStr
+    type_: TypePermissionSubjectDtoOrStr
     display_name: NotRequired[str]

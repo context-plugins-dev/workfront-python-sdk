@@ -4,8 +4,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .cell_value_dto1 import CellValueDto1, CellValueDto1Dict
-from .cell_value_dto2 import CellValueDto2, CellValueDto2Dict
+from .cell_value_dto_history_entry_dto import CellValueDtoHistoryEntryDto, CellValueDtoHistoryEntryDtoDict
+from .cell_value_dto_history_entry_dto_variant_skothl import (
+    CellValueDtoHistoryEntryDtoVariantSkothl,
+    CellValueDtoHistoryEntryDtoVariantSkothlDict,
+)
 
 
 class HistoryEntryDto(SdkBaseModel):
@@ -26,10 +29,10 @@ class HistoryEntryDto(SdkBaseModel):
     field_id: Optional[str] = Field(default=UNSET, alias="fieldId")
     """ID of the field that changed"""
 
-    before: Optional[CellValueDto1] = UNSET
+    before: Optional[CellValueDtoHistoryEntryDto] = UNSET
     """Field state before the change"""
 
-    after: Optional[CellValueDto2] = UNSET
+    after: Optional[CellValueDtoHistoryEntryDtoVariantSkothl] = UNSET
     """Field state after the change"""
 
 
@@ -39,5 +42,5 @@ class HistoryEntryDtoDict(TypedDict):
     created_by: NotRequired[str]
     created_at: NotRequired[str]
     field_id: NotRequired[str]
-    before: NotRequired[CellValueDto1Dict]
-    after: NotRequired[CellValueDto2Dict]
+    before: NotRequired[CellValueDtoHistoryEntryDtoDict]
+    after: NotRequired[CellValueDtoHistoryEntryDtoVariantSkothlDict]

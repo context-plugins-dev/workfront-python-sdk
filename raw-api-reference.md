@@ -528,7 +528,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Permissions](workfront/apis/permissions.py)
 
 <details>
-<summary><code>def create_access_request(resource_type: str, resource_id: str, *, body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, CreateAccessRequestErrorBody]</code></summary>
+<summary><code>def create_access_request(resource_type: str, resource_id: str, *, body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], CreateAccessRequestErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -554,7 +554,7 @@ Creates or updates an access request for the current user on the given resource.
 result = client.permissions.with_raw_response.create_access_request("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateAccessRequestErrorBody
 ```
@@ -567,7 +567,7 @@ result = await async_client.permissions.with_raw_response.create_access_request(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateAccessRequestErrorBody
 ```
@@ -595,9 +595,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](workfront/core/results.py)&#91;Any, [CreateAccessRequestErrorBody](workfront/errors/create_access_request_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](workfront/core/results.py)&#91;dict&#91;str, Any&#93;, [CreateAccessRequestErrorBody](workfront/errors/create_access_request_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Created
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Created
 
 **On `Failure`**: `error` is <code>[CreateAccessRequestErrorBody](workfront/errors/create_access_request_error.py)</code>
 

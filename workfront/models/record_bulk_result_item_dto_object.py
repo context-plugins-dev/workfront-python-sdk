@@ -5,8 +5,14 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.status import StatusOrStr
-from .record_bulk_item_error_dto2 import RecordBulkItemErrorDto2, RecordBulkItemErrorDto2Dict
-from .record_dto22 import RecordDto22, RecordDto22Dict
+from .record_bulk_item_error_dto_record_bulk_result_item_dto_object import (
+    RecordBulkItemErrorDtoRecordBulkResultItemDtoObject,
+    RecordBulkItemErrorDtoRecordBulkResultItemDtoObjectDict,
+)
+from .record_dto2_record_bulk_result_item_dto_object import (
+    RecordDto2RecordBulkResultItemDtoObject,
+    RecordDto2RecordBulkResultItemDtoObjectDict,
+)
 
 
 class RecordBulkResultItemDtoObject(SdkBaseModel):
@@ -21,10 +27,10 @@ class RecordBulkResultItemDtoObject(SdkBaseModel):
     status: Optional[StatusOrStr] = UNSET
     """Per-item operation status."""
 
-    error: Optional[RecordBulkItemErrorDto2] = UNSET
+    error: Optional[RecordBulkItemErrorDtoRecordBulkResultItemDtoObject] = UNSET
     """Error payload. Present only when status is error."""
 
-    record: Optional[RecordDto22] = UNSET
+    record: Optional[RecordDto2RecordBulkResultItemDtoObject] = UNSET
     """Record payload. Present on successful create, update, and patch items."""
 
 
@@ -32,5 +38,5 @@ class RecordBulkResultItemDtoObjectDict(TypedDict):
     request_index: NotRequired[int]
     id: NotRequired[str]
     status: NotRequired[StatusOrStr]
-    error: NotRequired[RecordBulkItemErrorDto2Dict]
-    record: NotRequired[RecordDto22Dict]
+    error: NotRequired[RecordBulkItemErrorDtoRecordBulkResultItemDtoObjectDict]
+    record: NotRequired[RecordDto2RecordBulkResultItemDtoObjectDict]

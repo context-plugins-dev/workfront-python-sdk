@@ -3,17 +3,36 @@ from .access_request_dto import AccessRequestDto, AccessRequestDtoDict
 from .authz_subject_dto_v2 import AuthzSubjectDtoV2, AuthzSubjectDtoV2Dict
 from .bulk_delete_request_dto import BulkDeleteRequestDto, BulkDeleteRequestDtoDict
 from .cell_value_dto import CellValueDto, CellValueDtoDict
-from .cell_value_dto1 import CellValueDto1, CellValueDto1Dict
-from .cell_value_dto2 import CellValueDto2, CellValueDto2Dict
+from .cell_value_dto_history_entry_dto import CellValueDtoHistoryEntryDto, CellValueDtoHistoryEntryDtoDict
+from .cell_value_dto_history_entry_dto_variant_skothl import (
+    CellValueDtoHistoryEntryDtoVariantSkothl,
+    CellValueDtoHistoryEntryDtoVariantSkothlDict,
+)
 from .coloring import Coloring, ColoringDict
-from .coloring2 import Coloring2, Coloring2Dict
+from .coloring_view_metadata_dto import ColoringViewMetadataDto, ColoringViewMetadataDtoDict
 from .column_metadata import ColumnMetadata, ColumnMetadataDict
 from .cover_image import CoverImage, CoverImageDict
 from .cover_image_dto import CoverImageDto, CoverImageDtoDict
-from .cover_image_dto2 import CoverImageDto2, CoverImageDto2Dict
+from .cover_image_dto_variant_jcipwo import CoverImageDtoVariantJcipwo, CoverImageDtoVariantJcipwoDict
 from .create_access_request_dto import CreateAccessRequestDto, CreateAccessRequestDtoDict
 from .cursor_info import CursorInfo, CursorInfoDict
-from .cursor_info2 import CursorInfo2, CursorInfo2Dict
+from .cursor_info_cursor_response_field_dto import (
+    CursorInfoCursorResponseFieldDto,
+    CursorInfoCursorResponseFieldDtoDict,
+)
+from .cursor_info_cursor_response_history_entry_dto import (
+    CursorInfoCursorResponseHistoryEntryDto,
+    CursorInfoCursorResponseHistoryEntryDtoDict,
+)
+from .cursor_info_cursor_response_record_type_dto import (
+    CursorInfoCursorResponseRecordTypeDto,
+    CursorInfoCursorResponseRecordTypeDtoDict,
+)
+from .cursor_info_cursor_response_view_dto import CursorInfoCursorResponseViewDto, CursorInfoCursorResponseViewDtoDict
+from .cursor_info_cursor_response_workspace_dto import (
+    CursorInfoCursorResponseWorkspaceDto,
+    CursorInfoCursorResponseWorkspaceDtoDict,
+)
 from .cursor_response_field_dto import CursorResponseFieldDto, CursorResponseFieldDtoDict
 from .cursor_response_history_entry_dto import CursorResponseHistoryEntryDto, CursorResponseHistoryEntryDtoDict
 from .cursor_response_record_type_dto import CursorResponseRecordTypeDto, CursorResponseRecordTypeDtoDict
@@ -23,17 +42,34 @@ from .delete_access_requests_dto import DeleteAccessRequestsDto, DeleteAccessReq
 from .dynamic_field_metadata_dto import DynamicFieldMetadataDto, DynamicFieldMetadataDtoDict
 from .field_attachment_options_dto import FieldAttachmentOptionsDto, FieldAttachmentOptionsDtoDict
 from .field_date_options import FieldDateOptions, FieldDateOptionsDict
-from .field_date_options2 import FieldDateOptions2, FieldDateOptions2Dict
 from .field_date_options_dto import FieldDateOptionsDto, FieldDateOptionsDtoDict
-from .field_date_options_dto1 import FieldDateOptionsDto1, FieldDateOptionsDto1Dict
+from .field_date_options_dto_field_snapshot_dto import (
+    FieldDateOptionsDtoFieldSnapshotDto,
+    FieldDateOptionsDtoFieldSnapshotDtoDict,
+)
 from .field_date_options_dto_workfront_record_types_api import (
     FieldDateOptionsDtoWorkfrontRecordTypesApi,
     FieldDateOptionsDtoWorkfrontRecordTypesApiDict,
 )
+from .field_date_options_field_formula_options_dto import (
+    FieldDateOptionsFieldFormulaOptionsDto,
+    FieldDateOptionsFieldFormulaOptionsDtoDict,
+)
 from .field_dto import FieldDto, FieldDtoDict
-from .field_dto1 import FieldDto1, FieldDto1Dict
-from .field_dto2 import FieldDto2, FieldDto2Dict
-from .field_dto4 import FieldDto4, FieldDto4Dict
+from .field_dto_field_dto_field_lookup_options_dto import (
+    FieldDtoFieldDtoFieldLookupOptionsDto,
+    FieldDtoFieldDtoFieldLookupOptionsDtoDict,
+)
+from .field_dto_field_dto_field_reference_options_dto import (
+    FieldDtoFieldDtoFieldReferenceOptionsDto,
+    FieldDtoFieldDtoFieldReferenceOptionsDtoDict,
+)
+from .field_dto_field_lookup_options_dto import FieldDtoFieldLookupOptionsDto, FieldDtoFieldLookupOptionsDtoDict
+from .field_dto_field_reference_options_dto import (
+    FieldDtoFieldReferenceOptionsDto,
+    FieldDtoFieldReferenceOptionsDtoDict,
+)
+from .field_dto_variant_cavycu import FieldDtoVariantCavycu, FieldDtoVariantCavycuDict
 from .field_dto_workfront_record_types_api import FieldDtoWorkfrontRecordTypesApi, FieldDtoWorkfrontRecordTypesApiDict
 from .field_dto_workfront_workspaces_api import FieldDtoWorkfrontWorkspacesApi, FieldDtoWorkfrontWorkspacesApiDict
 from .field_formula_options_dto import FieldFormulaOptionsDto, FieldFormulaOptionsDtoDict
@@ -52,12 +88,18 @@ from .field_lookup_options_dto_workfront_workspaces_api import (
 )
 from .field_metadata_dto import FieldMetadataDto, FieldMetadataDtoDict
 from .field_number_options import FieldNumberOptions, FieldNumberOptionsDict
-from .field_number_options2 import FieldNumberOptions2, FieldNumberOptions2Dict
 from .field_number_options_dto import FieldNumberOptionsDto, FieldNumberOptionsDtoDict
-from .field_number_options_dto2 import FieldNumberOptionsDto2, FieldNumberOptionsDto2Dict
+from .field_number_options_dto_field_snapshot_dto import (
+    FieldNumberOptionsDtoFieldSnapshotDto,
+    FieldNumberOptionsDtoFieldSnapshotDtoDict,
+)
 from .field_number_options_dto_workfront_record_types_api import (
     FieldNumberOptionsDtoWorkfrontRecordTypesApi,
     FieldNumberOptionsDtoWorkfrontRecordTypesApiDict,
+)
+from .field_number_options_field_formula_options_dto import (
+    FieldNumberOptionsFieldFormulaOptionsDto,
+    FieldNumberOptionsFieldFormulaOptionsDtoDict,
 )
 from .field_option_dto import FieldOptionDto, FieldOptionDtoDict
 from .field_option_dto_workfront_record_types_api import (
@@ -65,9 +107,9 @@ from .field_option_dto_workfront_record_types_api import (
     FieldOptionDtoWorkfrontRecordTypesApiDict,
 )
 from .field_reference_external_options_dto import FieldReferenceExternalOptionsDto, FieldReferenceExternalOptionsDtoDict
-from .field_reference_external_options_dto2 import (
-    FieldReferenceExternalOptionsDto2,
-    FieldReferenceExternalOptionsDto2Dict,
+from .field_reference_external_options_dto_field_reference_options_dto import (
+    FieldReferenceExternalOptionsDtoFieldReferenceOptionsDto,
+    FieldReferenceExternalOptionsDtoFieldReferenceOptionsDtoDict,
 )
 from .field_reference_external_options_dto_workfront_record_types_api import (
     FieldReferenceExternalOptionsDtoWorkfrontRecordTypesApi,
@@ -84,9 +126,12 @@ from .field_reference_options_dto_workfront_record_types_api import (
     FieldReferenceOptionsDtoWorkfrontRecordTypesApiDict,
 )
 from .field_snapshot_dto import FieldSnapshotDto, FieldSnapshotDtoDict
-from .field_snapshot_dto1 import FieldSnapshotDto1, FieldSnapshotDto1Dict
+from .field_snapshot_dto_cell_value_dto import FieldSnapshotDtoCellValueDto, FieldSnapshotDtoCellValueDtoDict
 from .field_user_options_dto import FieldUserOptionsDto, FieldUserOptionsDtoDict
-from .field_user_options_dto2 import FieldUserOptionsDto2, FieldUserOptionsDto2Dict
+from .field_user_options_dto_field_snapshot_dto import (
+    FieldUserOptionsDtoFieldSnapshotDto,
+    FieldUserOptionsDtoFieldSnapshotDtoDict,
+)
 from .field_user_options_dto_workfront_record_types_api import (
     FieldUserOptionsDtoWorkfrontRecordTypesApi,
     FieldUserOptionsDtoWorkfrontRecordTypesApiDict,
@@ -94,13 +139,12 @@ from .field_user_options_dto_workfront_record_types_api import (
 from .filter_coloring_rule import FilterColoringRule, FilterColoringRuleDict
 from .filter_condition_dto import FilterConditionDto, FilterConditionDtoDict
 from .filter_group_dto import FilterGroupDto, FilterGroupDtoDict
-from .filter_group_dto1 import FilterGroupDto1, FilterGroupDto1Dict
+from .filter_group_dto_record_search_request_dto import (
+    FilterGroupDtoRecordSearchRequestDto,
+    FilterGroupDtoRecordSearchRequestDtoDict,
+)
 from .group_coloring import GroupColoring, GroupColoringDict
 from .group_dto import GroupDto, GroupDtoDict
-from .group_dto_workfront_planning_api_version2_views_api import (
-    GroupDtoWorkfrontPlanningApiVersion2ViewsApi,
-    GroupDtoWorkfrontPlanningApiVersion2ViewsApiDict,
-)
 from .grouped_records_dto import GroupedRecordsDto, GroupedRecordsDtoDict
 from .history_entry_dto import HistoryEntryDto, HistoryEntryDtoDict
 from .inheritance_dto import InheritanceDto, InheritanceDtoDict
@@ -109,20 +153,29 @@ from .member_permission_dto import MemberPermissionDto, MemberPermissionDtoDict
 from .member_revoke_dto import MemberRevokeDto, MemberRevokeDtoDict
 from .move_records_request_dto import MoveRecordsRequestDto, MoveRecordsRequestDtoDict
 from .page_record_dto import PageRecordDto, PageRecordDtoDict
-from .page_record_dto2 import PageRecordDto2, PageRecordDto2Dict
+from .page_record_dto_record_search_page_dto import (
+    PageRecordDtoRecordSearchPageDto,
+    PageRecordDtoRecordSearchPageDtoDict,
+)
 from .pageable_object import PageableObject, PageableObjectDict
 from .permission_dto import PermissionDto, PermissionDtoDict
 from .permission_subject_dto import PermissionSubjectDto, PermissionSubjectDtoDict
 from .record_base_dto import RecordBaseDto, RecordBaseDtoDict
 from .record_bulk_item_error_dto import RecordBulkItemErrorDto, RecordBulkItemErrorDtoDict
-from .record_bulk_item_error_dto2 import RecordBulkItemErrorDto2, RecordBulkItemErrorDto2Dict
+from .record_bulk_item_error_dto_record_bulk_result_item_dto_object import (
+    RecordBulkItemErrorDtoRecordBulkResultItemDtoObject,
+    RecordBulkItemErrorDtoRecordBulkResultItemDtoObjectDict,
+)
 from .record_bulk_request_error_dto import RecordBulkRequestErrorDto, RecordBulkRequestErrorDtoDict
 from .record_bulk_response_dto import RecordBulkResponseDto, RecordBulkResponseDtoDict
 from .record_bulk_result_item_dto_object import RecordBulkResultItemDtoObject, RecordBulkResultItemDtoObjectDict
 from .record_coloring import RecordColoring, RecordColoringDict
 from .record_dto import RecordDto, RecordDtoDict
 from .record_dto2 import RecordDto2, RecordDto2Dict
-from .record_dto22 import RecordDto22, RecordDto22Dict
+from .record_dto2_record_bulk_result_item_dto_object import (
+    RecordDto2RecordBulkResultItemDtoObject,
+    RecordDto2RecordBulkResultItemDtoObjectDict,
+)
 from .record_external_options import RecordExternalOptions, RecordExternalOptionsDict
 from .record_group_dto import RecordGroupDto, RecordGroupDtoDict
 from .record_group_dto2 import RecordGroupDto2, RecordGroupDto2Dict
@@ -140,28 +193,41 @@ from .record_type_dto_workfront_workspaces_api import (
 from .record_type_external_options_dto import RecordTypeExternalOptionsDto, RecordTypeExternalOptionsDtoDict
 from .record_type_external_options_dto2 import RecordTypeExternalOptionsDto2, RecordTypeExternalOptionsDto2Dict
 from .record_type_permission_settings_dto import RecordTypePermissionSettingsDto, RecordTypePermissionSettingsDtoDict
-from .record_type_permission_settings_dto1 import RecordTypePermissionSettingsDto1, RecordTypePermissionSettingsDto1Dict
+from .record_type_permission_settings_dto_variant_znhpzr import (
+    RecordTypePermissionSettingsDtoVariantZnhpzr,
+    RecordTypePermissionSettingsDtoVariantZnhpzrDict,
+)
 from .record_type_section_dto import RecordTypeSectionDto, RecordTypeSectionDtoDict
 from .record_type_section_dto2 import RecordTypeSectionDto2, RecordTypeSectionDto2Dict
 from .requester_dto import RequesterDto, RequesterDtoDict
-from .requester_dto1 import RequesterDto1, RequesterDto1Dict
+from .requester_dto_access_request_dto import RequesterDtoAccessRequestDto, RequesterDtoAccessRequestDtoDict
 from .sort_dto import SortDto, SortDtoDict
 from .sort_object import SortObject, SortObjectDict
-from .unions import FilterNodeDto, FilterNodeDtoDict
+from .unions import FilterNodeDto, FilterNodeDtoDict, FilterNodeDtoViewDto, FilterNodeDtoViewDtoDict
 from .update_members_request_dto import UpdateMembersRequestDto, UpdateMembersRequestDtoDict
 from .user_reference_dto import UserReferenceDto, UserReferenceDtoDict
-from .user_reference_dto1 import UserReferenceDto1, UserReferenceDto1Dict
-from .user_reference_dto1_workfront_record_types_api import (
-    UserReferenceDto1WorkfrontRecordTypesApi,
-    UserReferenceDto1WorkfrontRecordTypesApiDict,
+from .user_reference_dto_field_dto import UserReferenceDtoFieldDto, UserReferenceDtoFieldDtoDict
+from .user_reference_dto_variant_jdvawb import UserReferenceDtoVariantJdvawb, UserReferenceDtoVariantJdvawbDict
+from .user_reference_dto_variant_tbjfnl import UserReferenceDtoVariantTbjfnl, UserReferenceDtoVariantTbjfnlDict
+from .user_reference_dto_view_dto import UserReferenceDtoViewDto, UserReferenceDtoViewDtoDict
+from .user_reference_dto_view_dto_variant_tbjfnl import (
+    UserReferenceDtoViewDtoVariantTbjfnl,
+    UserReferenceDtoViewDtoVariantTbjfnlDict,
 )
-from .user_reference_dto3 import UserReferenceDto3, UserReferenceDto3Dict
+from .user_reference_dto_workspace_base_dto import (
+    UserReferenceDtoWorkspaceBaseDto,
+    UserReferenceDtoWorkspaceBaseDtoDict,
+)
+from .user_reference_dto_workspace_base_dto_variant_jdvawb import (
+    UserReferenceDtoWorkspaceBaseDtoVariantJdvawb,
+    UserReferenceDtoWorkspaceBaseDtoVariantJdvawbDict,
+)
 from .v2_field_error import V2FieldError, V2FieldErrorDict
 from .v2_problem_detail import V2ProblemDetail, V2ProblemDetailDict
 from .v2_problem_detail_error import V2ProblemDetailError, V2ProblemDetailErrorDict
 from .view_dto import ViewDto, ViewDtoDict
 from .view_metadata_dto import ViewMetadataDto, ViewMetadataDtoDict
-from .view_metadata_dto1 import ViewMetadataDto1, ViewMetadataDto1Dict
+from .view_metadata_dto_view_dto import ViewMetadataDtoViewDto, ViewMetadataDtoViewDtoDict
 from .workspace_base_dto import WorkspaceBaseDto, WorkspaceBaseDtoDict
 from .workspace_dto import WorkspaceDto, WorkspaceDtoDict
 from .workspace_list_dto import WorkspaceListDto, WorkspaceListDtoDict
@@ -176,28 +242,36 @@ __all__ = [
     "BulkDeleteRequestDto",
     "BulkDeleteRequestDtoDict",
     "CellValueDto",
-    "CellValueDto1",
-    "CellValueDto1Dict",
-    "CellValueDto2",
-    "CellValueDto2Dict",
     "CellValueDtoDict",
+    "CellValueDtoHistoryEntryDto",
+    "CellValueDtoHistoryEntryDtoDict",
+    "CellValueDtoHistoryEntryDtoVariantSkothl",
+    "CellValueDtoHistoryEntryDtoVariantSkothlDict",
     "Coloring",
-    "Coloring2",
-    "Coloring2Dict",
     "ColoringDict",
+    "ColoringViewMetadataDto",
+    "ColoringViewMetadataDtoDict",
     "ColumnMetadata",
     "ColumnMetadataDict",
     "CoverImage",
     "CoverImageDict",
     "CoverImageDto",
-    "CoverImageDto2",
-    "CoverImageDto2Dict",
     "CoverImageDtoDict",
+    "CoverImageDtoVariantJcipwo",
+    "CoverImageDtoVariantJcipwoDict",
     "CreateAccessRequestDto",
     "CreateAccessRequestDtoDict",
     "CursorInfo",
-    "CursorInfo2",
-    "CursorInfo2Dict",
+    "CursorInfoCursorResponseFieldDto",
+    "CursorInfoCursorResponseFieldDtoDict",
+    "CursorInfoCursorResponseHistoryEntryDto",
+    "CursorInfoCursorResponseHistoryEntryDtoDict",
+    "CursorInfoCursorResponseRecordTypeDto",
+    "CursorInfoCursorResponseRecordTypeDtoDict",
+    "CursorInfoCursorResponseViewDto",
+    "CursorInfoCursorResponseViewDtoDict",
+    "CursorInfoCursorResponseWorkspaceDto",
+    "CursorInfoCursorResponseWorkspaceDtoDict",
     "CursorInfoDict",
     "CursorResponseFieldDto",
     "CursorResponseFieldDtoDict",
@@ -216,23 +290,27 @@ __all__ = [
     "FieldAttachmentOptionsDto",
     "FieldAttachmentOptionsDtoDict",
     "FieldDateOptions",
-    "FieldDateOptions2",
-    "FieldDateOptions2Dict",
     "FieldDateOptionsDict",
     "FieldDateOptionsDto",
-    "FieldDateOptionsDto1",
-    "FieldDateOptionsDto1Dict",
     "FieldDateOptionsDtoDict",
+    "FieldDateOptionsDtoFieldSnapshotDto",
+    "FieldDateOptionsDtoFieldSnapshotDtoDict",
     "FieldDateOptionsDtoWorkfrontRecordTypesApi",
     "FieldDateOptionsDtoWorkfrontRecordTypesApiDict",
+    "FieldDateOptionsFieldFormulaOptionsDto",
+    "FieldDateOptionsFieldFormulaOptionsDtoDict",
     "FieldDto",
-    "FieldDto1",
-    "FieldDto1Dict",
-    "FieldDto2",
-    "FieldDto2Dict",
-    "FieldDto4",
-    "FieldDto4Dict",
     "FieldDtoDict",
+    "FieldDtoFieldDtoFieldLookupOptionsDto",
+    "FieldDtoFieldDtoFieldLookupOptionsDtoDict",
+    "FieldDtoFieldDtoFieldReferenceOptionsDto",
+    "FieldDtoFieldDtoFieldReferenceOptionsDtoDict",
+    "FieldDtoFieldLookupOptionsDto",
+    "FieldDtoFieldLookupOptionsDtoDict",
+    "FieldDtoFieldReferenceOptionsDto",
+    "FieldDtoFieldReferenceOptionsDtoDict",
+    "FieldDtoVariantCavycu",
+    "FieldDtoVariantCavycuDict",
     "FieldDtoWorkfrontRecordTypesApi",
     "FieldDtoWorkfrontRecordTypesApiDict",
     "FieldDtoWorkfrontWorkspacesApi",
@@ -250,23 +328,23 @@ __all__ = [
     "FieldMetadataDto",
     "FieldMetadataDtoDict",
     "FieldNumberOptions",
-    "FieldNumberOptions2",
-    "FieldNumberOptions2Dict",
     "FieldNumberOptionsDict",
     "FieldNumberOptionsDto",
-    "FieldNumberOptionsDto2",
-    "FieldNumberOptionsDto2Dict",
     "FieldNumberOptionsDtoDict",
+    "FieldNumberOptionsDtoFieldSnapshotDto",
+    "FieldNumberOptionsDtoFieldSnapshotDtoDict",
     "FieldNumberOptionsDtoWorkfrontRecordTypesApi",
     "FieldNumberOptionsDtoWorkfrontRecordTypesApiDict",
+    "FieldNumberOptionsFieldFormulaOptionsDto",
+    "FieldNumberOptionsFieldFormulaOptionsDtoDict",
     "FieldOptionDto",
     "FieldOptionDtoDict",
     "FieldOptionDtoWorkfrontRecordTypesApi",
     "FieldOptionDtoWorkfrontRecordTypesApiDict",
     "FieldReferenceExternalOptionsDto",
-    "FieldReferenceExternalOptionsDto2",
-    "FieldReferenceExternalOptionsDto2Dict",
     "FieldReferenceExternalOptionsDtoDict",
+    "FieldReferenceExternalOptionsDtoFieldReferenceOptionsDto",
+    "FieldReferenceExternalOptionsDtoFieldReferenceOptionsDtoDict",
     "FieldReferenceExternalOptionsDtoWorkfrontRecordTypesApi",
     "FieldReferenceExternalOptionsDtoWorkfrontRecordTypesApiDict",
     "FieldReferenceLookupFieldDto",
@@ -278,13 +356,13 @@ __all__ = [
     "FieldReferenceOptionsDtoWorkfrontRecordTypesApi",
     "FieldReferenceOptionsDtoWorkfrontRecordTypesApiDict",
     "FieldSnapshotDto",
-    "FieldSnapshotDto1",
-    "FieldSnapshotDto1Dict",
+    "FieldSnapshotDtoCellValueDto",
+    "FieldSnapshotDtoCellValueDtoDict",
     "FieldSnapshotDtoDict",
     "FieldUserOptionsDto",
-    "FieldUserOptionsDto2",
-    "FieldUserOptionsDto2Dict",
     "FieldUserOptionsDtoDict",
+    "FieldUserOptionsDtoFieldSnapshotDto",
+    "FieldUserOptionsDtoFieldSnapshotDtoDict",
     "FieldUserOptionsDtoWorkfrontRecordTypesApi",
     "FieldUserOptionsDtoWorkfrontRecordTypesApiDict",
     "FilterColoringRule",
@@ -292,17 +370,17 @@ __all__ = [
     "FilterConditionDto",
     "FilterConditionDtoDict",
     "FilterGroupDto",
-    "FilterGroupDto1",
-    "FilterGroupDto1Dict",
     "FilterGroupDtoDict",
+    "FilterGroupDtoRecordSearchRequestDto",
+    "FilterGroupDtoRecordSearchRequestDtoDict",
     "FilterNodeDto",
     "FilterNodeDtoDict",
+    "FilterNodeDtoViewDto",
+    "FilterNodeDtoViewDtoDict",
     "GroupColoring",
     "GroupColoringDict",
     "GroupDto",
     "GroupDtoDict",
-    "GroupDtoWorkfrontPlanningApiVersion2ViewsApi",
-    "GroupDtoWorkfrontPlanningApiVersion2ViewsApiDict",
     "GroupedRecordsDto",
     "GroupedRecordsDtoDict",
     "HistoryEntryDto",
@@ -318,9 +396,9 @@ __all__ = [
     "MoveRecordsRequestDto",
     "MoveRecordsRequestDtoDict",
     "PageRecordDto",
-    "PageRecordDto2",
-    "PageRecordDto2Dict",
     "PageRecordDtoDict",
+    "PageRecordDtoRecordSearchPageDto",
+    "PageRecordDtoRecordSearchPageDtoDict",
     "PageableObject",
     "PageableObjectDict",
     "PermissionDto",
@@ -330,9 +408,9 @@ __all__ = [
     "RecordBaseDto",
     "RecordBaseDtoDict",
     "RecordBulkItemErrorDto",
-    "RecordBulkItemErrorDto2",
-    "RecordBulkItemErrorDto2Dict",
     "RecordBulkItemErrorDtoDict",
+    "RecordBulkItemErrorDtoRecordBulkResultItemDtoObject",
+    "RecordBulkItemErrorDtoRecordBulkResultItemDtoObjectDict",
     "RecordBulkRequestErrorDto",
     "RecordBulkRequestErrorDtoDict",
     "RecordBulkResponseDto",
@@ -343,9 +421,9 @@ __all__ = [
     "RecordColoringDict",
     "RecordDto",
     "RecordDto2",
-    "RecordDto22",
-    "RecordDto22Dict",
     "RecordDto2Dict",
+    "RecordDto2RecordBulkResultItemDtoObject",
+    "RecordDto2RecordBulkResultItemDtoObjectDict",
     "RecordDtoDict",
     "RecordExternalOptions",
     "RecordExternalOptionsDict",
@@ -374,16 +452,16 @@ __all__ = [
     "RecordTypeExternalOptionsDto2Dict",
     "RecordTypeExternalOptionsDtoDict",
     "RecordTypePermissionSettingsDto",
-    "RecordTypePermissionSettingsDto1",
-    "RecordTypePermissionSettingsDto1Dict",
     "RecordTypePermissionSettingsDtoDict",
+    "RecordTypePermissionSettingsDtoVariantZnhpzr",
+    "RecordTypePermissionSettingsDtoVariantZnhpzrDict",
     "RecordTypeSectionDto",
     "RecordTypeSectionDto2",
     "RecordTypeSectionDto2Dict",
     "RecordTypeSectionDtoDict",
     "RequesterDto",
-    "RequesterDto1",
-    "RequesterDto1Dict",
+    "RequesterDtoAccessRequestDto",
+    "RequesterDtoAccessRequestDtoDict",
     "RequesterDtoDict",
     "SortDto",
     "SortDtoDict",
@@ -392,13 +470,21 @@ __all__ = [
     "UpdateMembersRequestDto",
     "UpdateMembersRequestDtoDict",
     "UserReferenceDto",
-    "UserReferenceDto1",
-    "UserReferenceDto1Dict",
-    "UserReferenceDto1WorkfrontRecordTypesApi",
-    "UserReferenceDto1WorkfrontRecordTypesApiDict",
-    "UserReferenceDto3",
-    "UserReferenceDto3Dict",
     "UserReferenceDtoDict",
+    "UserReferenceDtoFieldDto",
+    "UserReferenceDtoFieldDtoDict",
+    "UserReferenceDtoVariantJdvawb",
+    "UserReferenceDtoVariantJdvawbDict",
+    "UserReferenceDtoVariantTbjfnl",
+    "UserReferenceDtoVariantTbjfnlDict",
+    "UserReferenceDtoViewDto",
+    "UserReferenceDtoViewDtoDict",
+    "UserReferenceDtoViewDtoVariantTbjfnl",
+    "UserReferenceDtoViewDtoVariantTbjfnlDict",
+    "UserReferenceDtoWorkspaceBaseDto",
+    "UserReferenceDtoWorkspaceBaseDtoDict",
+    "UserReferenceDtoWorkspaceBaseDtoVariantJdvawb",
+    "UserReferenceDtoWorkspaceBaseDtoVariantJdvawbDict",
     "V2FieldError",
     "V2FieldErrorDict",
     "V2ProblemDetail",
@@ -408,9 +494,9 @@ __all__ = [
     "ViewDto",
     "ViewDtoDict",
     "ViewMetadataDto",
-    "ViewMetadataDto1",
-    "ViewMetadataDto1Dict",
     "ViewMetadataDtoDict",
+    "ViewMetadataDtoViewDto",
+    "ViewMetadataDtoViewDtoDict",
     "WorkspaceBaseDto",
     "WorkspaceBaseDtoDict",
     "WorkspaceDto",
@@ -422,9 +508,11 @@ __all__ = [
 CursorResponseFieldDto.model_rebuild()
 CursorResponseViewDto.model_rebuild()
 FieldDto.model_rebuild()
-FieldDto1.model_rebuild()
-FieldDto2.model_rebuild()
-FieldDto4.model_rebuild()
+FieldDtoFieldDtoFieldLookupOptionsDto.model_rebuild()
+FieldDtoFieldDtoFieldReferenceOptionsDto.model_rebuild()
+FieldDtoFieldLookupOptionsDto.model_rebuild()
+FieldDtoFieldReferenceOptionsDto.model_rebuild()
+FieldDtoVariantCavycu.model_rebuild()
 FieldDtoWorkfrontRecordTypesApi.model_rebuild()
 FieldDtoWorkfrontWorkspacesApi.model_rebuild()
 FieldLookupOptionsDto.model_rebuild()
@@ -433,7 +521,7 @@ FieldLookupOptionsDtoWorkfrontWorkspacesApi.model_rebuild()
 FieldReferenceOptionsDto.model_rebuild()
 FilterConditionDto.model_rebuild()
 FilterGroupDto.model_rebuild()
-FilterGroupDto1.model_rebuild()
+FilterGroupDtoRecordSearchRequestDto.model_rebuild()
 RecordSearchRequestDto.model_rebuild()
 RecordTypeDto.model_rebuild()
 RecordTypeDtoWorkfrontWorkspacesApi.model_rebuild()

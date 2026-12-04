@@ -4,13 +4,13 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.date_format1 import DateFormat1OrStr
-from .enums.time_format1 import TimeFormat1OrStr
+from .enums.date_format_field_date_options import DateFormatFieldDateOptionsOrStr
+from .enums.time_format_field_date_options import TimeFormatFieldDateOptionsOrStr
 
 
 class FieldDateOptions(SdkBaseModel):
-    date_format: Optional[DateFormat1OrStr] = Field(default=UNSET, alias="dateFormat")
-    time_format: Optional[TimeFormat1OrStr] = Field(default=UNSET, alias="timeFormat")
+    date_format: Optional[DateFormatFieldDateOptionsOrStr] = Field(default=UNSET, alias="dateFormat")
+    time_format: Optional[TimeFormatFieldDateOptionsOrStr] = Field(default=UNSET, alias="timeFormat")
     use_same_timezone_for_all_collaborators: Optional[bool] = Field(
         default=UNSET, alias="useSameTimezoneForAllCollaborators"
     )
@@ -18,7 +18,7 @@ class FieldDateOptions(SdkBaseModel):
 
 
 class FieldDateOptionsDict(TypedDict):
-    date_format: NotRequired[DateFormat1OrStr]
-    time_format: NotRequired[TimeFormat1OrStr]
+    date_format: NotRequired[DateFormatFieldDateOptionsOrStr]
+    time_format: NotRequired[TimeFormatFieldDateOptionsOrStr]
     use_same_timezone_for_all_collaborators: NotRequired[bool]
     timezone_id: NotRequired[str]

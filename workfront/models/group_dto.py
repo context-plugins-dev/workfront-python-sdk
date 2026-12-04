@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.direction2 import Direction2OrStr
+from .enums.direction_group_dto import DirectionGroupDtoOrStr
 
 
 class GroupDto(SdkBaseModel):
@@ -13,10 +13,10 @@ class GroupDto(SdkBaseModel):
     field_id: str = Field(alias="fieldId")
     """ID or alias of the field to group by"""
 
-    direction: Optional[Direction2OrStr] = UNSET
+    direction: Optional[DirectionGroupDtoOrStr] = UNSET
     """Sort direction for the grouped values (asc or desc). Defaults to asc if omitted."""
 
 
 class GroupDtoDict(TypedDict):
     field_id: str
-    direction: NotRequired[Direction2OrStr]
+    direction: NotRequired[DirectionGroupDtoOrStr]

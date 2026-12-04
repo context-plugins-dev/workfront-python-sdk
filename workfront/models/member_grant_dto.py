@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.role1 import Role1OrStr
+from .enums.role_member_grant_dto import RoleMemberGrantDtoOrStr
 from .enums.subject_type import SubjectTypeOrStr
 
 
@@ -17,11 +17,11 @@ class MemberGrantDto(SdkBaseModel):
     subject_type: SubjectTypeOrStr = Field(alias="subjectType")
     """Type of the subject"""
 
-    role: Role1OrStr
+    role: RoleMemberGrantDtoOrStr
     """Role to assign to the subject"""
 
 
 class MemberGrantDtoDict(TypedDict):
     subject_id: str
     subject_type: SubjectTypeOrStr
-    role: Role1OrStr
+    role: RoleMemberGrantDtoOrStr

@@ -6,8 +6,8 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.filter_condition2 import FilterCondition2OrStr
-from .enums.filter_operator1 import FilterOperator1OrStr
+from .enums.filter_condition_variant_offuqr import FilterConditionVariantOffuqrOrStr
+from .enums.filter_operator_variant_zxbnio import FilterOperatorVariantZxbnioOrStr
 
 if TYPE_CHECKING:
     from .unions.filter_node_dto import FilterNodeDto, FilterNodeDtoDict
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 class FilterConditionDto(SdkBaseModel):
     """A leaf filter condition applied to a single field"""
 
-    operator: FilterOperator1OrStr
+    operator: FilterOperatorVariantZxbnioOrStr
     """Logical operator to combine conditions"""
 
     conditions: list[FilterNodeDto]
@@ -25,7 +25,7 @@ class FilterConditionDto(SdkBaseModel):
     field_id: str = Field(alias="fieldId")
     """ID or alias of the field to filter on"""
 
-    condition: FilterCondition2OrStr
+    condition: FilterConditionVariantOffuqrOrStr
     """Filter condition to apply"""
 
     value: Optional[Any] = UNSET
@@ -41,9 +41,9 @@ class FilterConditionDto(SdkBaseModel):
 
 
 class FilterConditionDtoDict(TypedDict):
-    operator: FilterOperator1OrStr
+    operator: FilterOperatorVariantZxbnioOrStr
     conditions: list[FilterNodeDtoDict]
     field_id: str
-    condition: FilterCondition2OrStr
+    condition: FilterConditionVariantOffuqrOrStr
     value: NotRequired[Any]
     match_external_id: NotRequired[bool]

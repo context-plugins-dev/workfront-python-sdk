@@ -4,19 +4,21 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.currency1 import Currency1OrStr
-from .enums.visualization_type1 import VisualizationType1OrStr
+from .enums.currency_field_number_options import CurrencyFieldNumberOptionsOrStr
+from .enums.visualization_type_field_number_options import VisualizationTypeFieldNumberOptionsOrStr
 
 
 class FieldNumberOptions(SdkBaseModel):
     precision: Optional[int] = UNSET
     allow_negatives: Optional[bool] = Field(default=UNSET, alias="allowNegatives")
-    currency: Optional[Currency1OrStr] = UNSET
-    visualization_type: Optional[VisualizationType1OrStr] = Field(default=UNSET, alias="visualizationType")
+    currency: Optional[CurrencyFieldNumberOptionsOrStr] = UNSET
+    visualization_type: Optional[VisualizationTypeFieldNumberOptionsOrStr] = Field(
+        default=UNSET, alias="visualizationType"
+    )
 
 
 class FieldNumberOptionsDict(TypedDict):
     precision: NotRequired[int]
     allow_negatives: NotRequired[bool]
-    currency: NotRequired[Currency1OrStr]
-    visualization_type: NotRequired[VisualizationType1OrStr]
+    currency: NotRequired[CurrencyFieldNumberOptionsOrStr]
+    visualization_type: NotRequired[VisualizationTypeFieldNumberOptionsOrStr]

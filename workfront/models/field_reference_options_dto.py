@@ -6,14 +6,17 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .field_reference_external_options_dto2 import (
-    FieldReferenceExternalOptionsDto2,
-    FieldReferenceExternalOptionsDto2Dict,
+from .field_reference_external_options_dto_field_reference_options_dto import (
+    FieldReferenceExternalOptionsDtoFieldReferenceOptionsDto,
+    FieldReferenceExternalOptionsDtoFieldReferenceOptionsDtoDict,
 )
 from .field_reference_lookup_field_dto import FieldReferenceLookupFieldDto, FieldReferenceLookupFieldDtoDict
 
 if TYPE_CHECKING:
-    from .field_dto4 import FieldDto4, FieldDto4Dict
+    from .field_dto_field_reference_options_dto import (
+        FieldDtoFieldReferenceOptionsDto,
+        FieldDtoFieldReferenceOptionsDtoDict,
+    )
 
 
 class FieldReferenceOptionsDto(SdkBaseModel):
@@ -40,10 +43,12 @@ class FieldReferenceOptionsDto(SdkBaseModel):
     create_back_reference: Optional[bool] = Field(default=UNSET, alias="createBackReference")
     """Whether to create a back reference"""
 
-    back_field: Optional[FieldDto4] = Field(default=UNSET, alias="backField")
+    back_field: Optional[FieldDtoFieldReferenceOptionsDto] = Field(default=UNSET, alias="backField")
     """Back reference field"""
 
-    external_options: Optional[FieldReferenceExternalOptionsDto2] = Field(default=UNSET, alias="externalOptions")
+    external_options: Optional[FieldReferenceExternalOptionsDtoFieldReferenceOptionsDto] = Field(
+        default=UNSET, alias="externalOptions"
+    )
     """External options for external references"""
 
     filters: Optional[dict[str, Any]] = UNSET
@@ -69,8 +74,8 @@ class FieldReferenceOptionsDtoDict(TypedDict):
     record_type_id: NotRequired[str]
     is_external: NotRequired[bool]
     create_back_reference: NotRequired[bool]
-    back_field: NotRequired[FieldDto4Dict]
-    external_options: NotRequired[FieldReferenceExternalOptionsDto2Dict]
+    back_field: NotRequired[FieldDtoFieldReferenceOptionsDtoDict]
+    external_options: NotRequired[FieldReferenceExternalOptionsDtoFieldReferenceOptionsDtoDict]
     filters: NotRequired[dict[str, Any]]
     lookup_fields: NotRequired[list[FieldReferenceLookupFieldDtoDict]]
     scope_workspace_ids: NotRequired[list[str]]

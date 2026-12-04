@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.selected1 import Selected1OrStr
+from .enums.selected_group_coloring import SelectedGroupColoringOrStr
 
 
 class GroupColoring(SdkBaseModel):
-    selected: Optional[Selected1OrStr] = UNSET
+    selected: Optional[SelectedGroupColoringOrStr] = UNSET
 
 
 class GroupColoringDict(TypedDict):
-    selected: NotRequired[Selected1OrStr]
+    selected: NotRequired[SelectedGroupColoringOrStr]

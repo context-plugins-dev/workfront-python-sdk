@@ -5,8 +5,14 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .record_type_section_dto2 import RecordTypeSectionDto2, RecordTypeSectionDto2Dict
-from .user_reference_dto1 import UserReferenceDto1, UserReferenceDto1Dict
-from .user_reference_dto3 import UserReferenceDto3, UserReferenceDto3Dict
+from .user_reference_dto_workspace_base_dto import (
+    UserReferenceDtoWorkspaceBaseDto,
+    UserReferenceDtoWorkspaceBaseDtoDict,
+)
+from .user_reference_dto_workspace_base_dto_variant_jdvawb import (
+    UserReferenceDtoWorkspaceBaseDtoVariantJdvawb,
+    UserReferenceDtoWorkspaceBaseDtoVariantJdvawbDict,
+)
 
 
 class WorkspaceBaseDto(SdkBaseModel):
@@ -15,13 +21,13 @@ class WorkspaceBaseDto(SdkBaseModel):
     id: Optional[str] = UNSET
     """Unique identifier of the entity"""
 
-    created_by: Optional[UserReferenceDto3] = Field(default=UNSET, alias="createdBy")
+    created_by: Optional[UserReferenceDtoWorkspaceBaseDtoVariantJdvawb] = Field(default=UNSET, alias="createdBy")
     """User who created this entity"""
 
     created_at: Optional[str] = Field(default=UNSET, alias="createdAt")
     """Date/time when this entity was created"""
 
-    updated_by: Optional[UserReferenceDto1] = Field(default=UNSET, alias="updatedBy")
+    updated_by: Optional[UserReferenceDtoWorkspaceBaseDto] = Field(default=UNSET, alias="updatedBy")
     """User who last updated this entity"""
 
     updated_at: Optional[str] = Field(default=UNSET, alias="updatedAt")
@@ -51,9 +57,9 @@ class WorkspaceBaseDto(SdkBaseModel):
 
 class WorkspaceBaseDtoDict(TypedDict):
     id: NotRequired[str]
-    created_by: NotRequired[UserReferenceDto3Dict]
+    created_by: NotRequired[UserReferenceDtoWorkspaceBaseDtoVariantJdvawbDict]
     created_at: NotRequired[str]
-    updated_by: NotRequired[UserReferenceDto1Dict]
+    updated_by: NotRequired[UserReferenceDtoWorkspaceBaseDtoDict]
     updated_at: NotRequired[str]
     alias: NotRequired[str]
     name: NotRequired[str]

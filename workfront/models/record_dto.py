@@ -19,7 +19,7 @@ class RecordDto(SdkBaseModel):
     customer_id: Optional[str] = Field(default=UNSET, alias="customerId")
     ims_org_id: Optional[str] = Field(default=UNSET, alias="imsOrgId")
     record_type_id: Optional[str] = Field(default=UNSET, alias="recordTypeId")
-    data: Optional[dict[str, Any]] = UNSET
+    data: Optional[dict[str, dict[str, Any]]] = UNSET
     record_external_options: Optional[RecordExternalOptions] = Field(default=UNSET, alias="recordExternalOptions")
     thumbnail_url: Optional[str] = Field(default=UNSET, alias="thumbnailUrl")
     cover_image: Optional[CoverImage] = Field(default=UNSET, alias="coverImage")
@@ -34,7 +34,7 @@ class RecordDtoDict(TypedDict):
     customer_id: NotRequired[str]
     ims_org_id: NotRequired[str]
     record_type_id: NotRequired[str]
-    data: NotRequired[dict[str, Any]]
+    data: NotRequired[dict[str, dict[str, Any]]]
     record_external_options: NotRequired[RecordExternalOptionsDict]
     thumbnail_url: NotRequired[str]
     cover_image: NotRequired[CoverImageDict]

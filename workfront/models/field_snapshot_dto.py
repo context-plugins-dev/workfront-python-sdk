@@ -4,10 +4,19 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .field_date_options_dto1 import FieldDateOptionsDto1, FieldDateOptionsDto1Dict
-from .field_number_options_dto2 import FieldNumberOptionsDto2, FieldNumberOptionsDto2Dict
+from .field_date_options_dto_field_snapshot_dto import (
+    FieldDateOptionsDtoFieldSnapshotDto,
+    FieldDateOptionsDtoFieldSnapshotDtoDict,
+)
+from .field_number_options_dto_field_snapshot_dto import (
+    FieldNumberOptionsDtoFieldSnapshotDto,
+    FieldNumberOptionsDtoFieldSnapshotDtoDict,
+)
 from .field_option_dto import FieldOptionDto, FieldOptionDtoDict
-from .field_user_options_dto2 import FieldUserOptionsDto2, FieldUserOptionsDto2Dict
+from .field_user_options_dto_field_snapshot_dto import (
+    FieldUserOptionsDtoFieldSnapshotDto,
+    FieldUserOptionsDtoFieldSnapshotDtoDict,
+)
 
 
 class FieldSnapshotDto(SdkBaseModel):
@@ -31,13 +40,13 @@ class FieldSnapshotDto(SdkBaseModel):
     options: Optional[list[FieldOptionDto]] = UNSET
     """Options for single-select or multi-select fields"""
 
-    date_options: Optional[FieldDateOptionsDto1] = Field(default=UNSET, alias="dateOptions")
+    date_options: Optional[FieldDateOptionsDtoFieldSnapshotDto] = Field(default=UNSET, alias="dateOptions")
     """Date-specific configuration options"""
 
-    number_options: Optional[FieldNumberOptionsDto2] = Field(default=UNSET, alias="numberOptions")
+    number_options: Optional[FieldNumberOptionsDtoFieldSnapshotDto] = Field(default=UNSET, alias="numberOptions")
     """Number-specific configuration options"""
 
-    user_options: Optional[FieldUserOptionsDto2] = Field(default=UNSET, alias="userOptions")
+    user_options: Optional[FieldUserOptionsDtoFieldSnapshotDto] = Field(default=UNSET, alias="userOptions")
     """User-specific configuration options"""
 
 
@@ -48,6 +57,6 @@ class FieldSnapshotDtoDict(TypedDict):
     description: NotRequired[str]
     has_error: NotRequired[bool]
     options: NotRequired[list[FieldOptionDtoDict]]
-    date_options: NotRequired[FieldDateOptionsDto1Dict]
-    number_options: NotRequired[FieldNumberOptionsDto2Dict]
-    user_options: NotRequired[FieldUserOptionsDto2Dict]
+    date_options: NotRequired[FieldDateOptionsDtoFieldSnapshotDtoDict]
+    number_options: NotRequired[FieldNumberOptionsDtoFieldSnapshotDtoDict]
+    user_options: NotRequired[FieldUserOptionsDtoFieldSnapshotDtoDict]

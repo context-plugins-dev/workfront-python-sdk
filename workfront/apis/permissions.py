@@ -46,7 +46,7 @@ class Permissions:
         *,
         body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Creates or updates an access request for the current user on the given resource.
 
         Args:
@@ -224,7 +224,7 @@ class AsyncPermissions:
         *,
         body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Creates or updates an access request for the current user on the given resource.
 
         Args:
@@ -407,7 +407,7 @@ class PermissionsWithRawResponse(BaseRawResponse[RawClient, Server]):
         *,
         body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, CreateAccessRequestErrorBody]:
+    ) -> ApiResult[dict[str, Any], CreateAccessRequestErrorBody]:
         """Creates or updates an access request for the current user on the given resource.
 
         Args:
@@ -425,7 +425,7 @@ class PermissionsWithRawResponse(BaseRawResponse[RawClient, Server]):
             path_params=[param[str]("resourceType", resource_type), param[str]("resourceId", resource_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateAccessRequestDto | CreateAccessRequestDtoDict | None](body),
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=create_access_request_error_mapper,
             request_options=request_options,
         )
@@ -590,7 +590,7 @@ class AsyncPermissionsWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
         *,
         body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, CreateAccessRequestErrorBody]:
+    ) -> ApiResult[dict[str, Any], CreateAccessRequestErrorBody]:
         """Creates or updates an access request for the current user on the given resource.
 
         Args:
@@ -608,7 +608,7 @@ class AsyncPermissionsWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
             path_params=[param[str]("resourceType", resource_type), param[str]("resourceId", resource_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateAccessRequestDto | CreateAccessRequestDtoDict | None](body),
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=create_access_request_error_mapper,
             request_options=request_options,
         )

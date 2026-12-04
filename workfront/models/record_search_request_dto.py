@@ -4,7 +4,10 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .filter_group_dto1 import FilterGroupDto1, FilterGroupDto1Dict
+from .filter_group_dto_record_search_request_dto import (
+    FilterGroupDtoRecordSearchRequestDto,
+    FilterGroupDtoRecordSearchRequestDtoDict,
+)
 from .group_dto import GroupDto, GroupDtoDict
 from .sort_dto import SortDto, SortDtoDict
 
@@ -18,7 +21,7 @@ class RecordSearchRequestDto(SdkBaseModel):
     record_type_alias: Optional[str] = Field(default=UNSET, alias="recordTypeAlias")
     """Alias of the record type to search within"""
 
-    filter: Optional[FilterGroupDto1] = UNSET
+    filter: Optional[FilterGroupDtoRecordSearchRequestDto] = UNSET
     """Filter criteria using the composite filter pattern. Supports recursive AND/OR nesting with strongly-typed
     conditions."""
 
@@ -40,7 +43,7 @@ class RecordSearchRequestDto(SdkBaseModel):
 class RecordSearchRequestDtoDict(TypedDict):
     record_type_id: NotRequired[str]
     record_type_alias: NotRequired[str]
-    filter: NotRequired[FilterGroupDto1Dict]
+    filter: NotRequired[FilterGroupDtoRecordSearchRequestDtoDict]
     sort: NotRequired[list[SortDtoDict]]
     group: NotRequired[list[GroupDtoDict]]
     scope_workspace_ids: NotRequired[list[str]]

@@ -12,7 +12,7 @@ from .record_sorting import RecordSorting, RecordSortingDict
 class RecordSearchDto(SdkBaseModel):
     record_type_id: Optional[str] = Field(default=UNSET, alias="recordTypeId")
     record_type_alias: Optional[str] = Field(default=UNSET, alias="recordTypeAlias")
-    filters: Optional[Any] = UNSET
+    filters: Optional[dict[str, Any]] = UNSET
     grouping_field_ids: Optional[list[str]] = Field(default=UNSET, alias="groupingFieldIds")
     sorting: Optional[list[RecordSorting]] = UNSET
     offset: Optional[int] = UNSET
@@ -23,7 +23,7 @@ class RecordSearchDto(SdkBaseModel):
 class RecordSearchDtoDict(TypedDict):
     record_type_id: NotRequired[str]
     record_type_alias: NotRequired[str]
-    filters: NotRequired[Any]
+    filters: NotRequired[dict[str, Any]]
     grouping_field_ids: NotRequired[list[str]]
     sorting: NotRequired[list[RecordSortingDict]]
     offset: NotRequired[int]

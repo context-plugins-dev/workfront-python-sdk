@@ -6,8 +6,8 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.filter_condition2 import FilterCondition2OrStr
-from .enums.filter_operator1 import FilterOperator1OrStr
+from .enums.filter_condition_variant_offuqr import FilterConditionVariantOffuqrOrStr
+from .enums.filter_operator_variant_zxbnio import FilterOperatorVariantZxbnioOrStr
 
 if TYPE_CHECKING:
     from .unions.filter_node_dto import FilterNodeDto, FilterNodeDtoDict
@@ -20,7 +20,7 @@ class FilterGroupDto(SdkBaseModel):
     field_id: str = Field(alias="fieldId")
     """ID or alias of the field to filter on"""
 
-    condition: FilterCondition2OrStr
+    condition: FilterConditionVariantOffuqrOrStr
     """Filter condition to apply"""
 
     value: Optional[Any] = UNSET
@@ -34,7 +34,7 @@ class FilterGroupDto(SdkBaseModel):
     """When true, values for REFERENCE fields are treated as external connection IDs and resolved to internal record IDs
     before the search executes. Only valid for external REFERENCE fields (isExternal=true)."""
 
-    operator: FilterOperator1OrStr
+    operator: FilterOperatorVariantZxbnioOrStr
     """Logical operator to combine conditions"""
 
     conditions: list[FilterNodeDto]
@@ -43,8 +43,8 @@ class FilterGroupDto(SdkBaseModel):
 
 class FilterGroupDtoDict(TypedDict):
     field_id: str
-    condition: FilterCondition2OrStr
+    condition: FilterConditionVariantOffuqrOrStr
     value: NotRequired[Any]
     match_external_id: NotRequired[bool]
-    operator: FilterOperator1OrStr
+    operator: FilterOperatorVariantZxbnioOrStr
     conditions: list[FilterNodeDtoDict]

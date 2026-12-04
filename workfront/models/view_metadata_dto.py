@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .coloring2 import Coloring2, Coloring2Dict
+from .coloring_view_metadata_dto import ColoringViewMetadataDto, ColoringViewMetadataDtoDict
 from .column_metadata import ColumnMetadata, ColumnMetadataDict
 from .dynamic_field_metadata_dto import DynamicFieldMetadataDto, DynamicFieldMetadataDtoDict
 from .enums.row_height import RowHeightOrStr
@@ -45,7 +45,7 @@ class ViewMetadataDto(SdkBaseModel):
     card_field_ids: Optional[list[str]] = Field(default=UNSET, alias="cardFieldIds")
     """Field IDs to display on timeline bars or calendar cards"""
 
-    coloring: Optional[Coloring2] = UNSET
+    coloring: Optional[ColoringViewMetadataDto] = UNSET
     """Coloring configuration for conditional formatting"""
 
     row_height: Optional[RowHeightOrStr] = Field(default=UNSET, alias="rowHeight")
@@ -72,7 +72,7 @@ class ViewMetadataDtoDict(TypedDict):
     end_date_key: NotRequired[str]
     timeline_scale: NotRequired[TimelineScaleOrStr]
     card_field_ids: NotRequired[list[str]]
-    coloring: NotRequired[Coloring2Dict]
+    coloring: NotRequired[ColoringViewMetadataDtoDict]
     row_height: NotRequired[RowHeightOrStr]
     truncate_record_content: NotRequired[bool]
     timeline_layout: NotRequired[TimelineLayoutOrStr]

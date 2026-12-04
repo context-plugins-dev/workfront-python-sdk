@@ -23,7 +23,7 @@ class FieldReferenceOptionsDtoWorkfrontRecordTypesApi(SdkBaseModel):
     external_options: Optional[FieldReferenceExternalOptionsDtoWorkfrontRecordTypesApi] = Field(
         default=UNSET, alias="externalOptions"
     )
-    filters: Optional[dict[str, Any]] = UNSET
+    filters: Optional[dict[str, dict[str, Any]]] = UNSET
     lookup_fields: Optional[list[FieldReferenceLookupFieldDtoWorkfrontRecordTypesApi]] = Field(
         default=UNSET, alias="lookupFields"
     )
@@ -34,5 +34,5 @@ class FieldReferenceOptionsDtoWorkfrontRecordTypesApiDict(TypedDict):
     record_type_id: NotRequired[str]
     is_external: NotRequired[bool]
     external_options: NotRequired[FieldReferenceExternalOptionsDtoWorkfrontRecordTypesApiDict]
-    filters: NotRequired[dict[str, Any]]
+    filters: NotRequired[dict[str, dict[str, Any]]]
     lookup_fields: NotRequired[list[FieldReferenceLookupFieldDtoWorkfrontRecordTypesApiDict]]

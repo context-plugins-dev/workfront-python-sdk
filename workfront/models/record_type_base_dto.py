@@ -4,12 +4,12 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .record_type_permission_settings_dto1 import RecordTypePermissionSettingsDto1, RecordTypePermissionSettingsDto1Dict
-from .user_reference_dto1 import UserReferenceDto1, UserReferenceDto1Dict
-from .user_reference_dto1_workfront_record_types_api import (
-    UserReferenceDto1WorkfrontRecordTypesApi,
-    UserReferenceDto1WorkfrontRecordTypesApiDict,
+from .record_type_permission_settings_dto_variant_znhpzr import (
+    RecordTypePermissionSettingsDtoVariantZnhpzr,
+    RecordTypePermissionSettingsDtoVariantZnhpzrDict,
 )
+from .user_reference_dto_variant_jdvawb import UserReferenceDtoVariantJdvawb, UserReferenceDtoVariantJdvawbDict
+from .user_reference_dto_variant_tbjfnl import UserReferenceDtoVariantTbjfnl, UserReferenceDtoVariantTbjfnlDict
 
 
 class RecordTypeBaseDto(SdkBaseModel):
@@ -18,13 +18,13 @@ class RecordTypeBaseDto(SdkBaseModel):
     id: Optional[str] = UNSET
     """Unique identifier of the entity"""
 
-    created_by: Optional[UserReferenceDto1WorkfrontRecordTypesApi] = Field(default=UNSET, alias="createdBy")
+    created_by: Optional[UserReferenceDtoVariantJdvawb] = Field(default=UNSET, alias="createdBy")
     """User who created this entity"""
 
     created_at: Optional[str] = Field(default=UNSET, alias="createdAt")
     """Date/time when this entity was created"""
 
-    updated_by: Optional[UserReferenceDto1] = Field(default=UNSET, alias="updatedBy")
+    updated_by: Optional[UserReferenceDtoVariantTbjfnl] = Field(default=UNSET, alias="updatedBy")
     """User who last updated this entity"""
 
     updated_at: Optional[str] = Field(default=UNSET, alias="updatedAt")
@@ -55,7 +55,9 @@ class RecordTypeBaseDto(SdkBaseModel):
     """ID of an existing global record type to attach to the workspace (used only on create). When provided, the record
     type is not created but attached as a dynamic usage."""
 
-    permission_settings: Optional[RecordTypePermissionSettingsDto1] = Field(default=UNSET, alias="permissionSettings")
+    permission_settings: Optional[RecordTypePermissionSettingsDtoVariantZnhpzr] = Field(
+        default=UNSET, alias="permissionSettings"
+    )
     """Default record-level permission rule for this record type. On read, the resolved rule for the current workspace
     context (defaulted to OPEN when never configured); omitted when the default-record-permissions feature is disabled.
     On PATCH/PUT, set this to configure the rule — for global record types it applies to the workspace given by the
@@ -64,9 +66,9 @@ class RecordTypeBaseDto(SdkBaseModel):
 
 class RecordTypeBaseDtoDict(TypedDict):
     id: NotRequired[str]
-    created_by: NotRequired[UserReferenceDto1WorkfrontRecordTypesApiDict]
+    created_by: NotRequired[UserReferenceDtoVariantJdvawbDict]
     created_at: NotRequired[str]
-    updated_by: NotRequired[UserReferenceDto1Dict]
+    updated_by: NotRequired[UserReferenceDtoVariantTbjfnlDict]
     updated_at: NotRequired[str]
     alias: NotRequired[str]
     display_name: str
@@ -76,4 +78,4 @@ class RecordTypeBaseDtoDict(TypedDict):
     color: NotRequired[str]
     is_external: NotRequired[bool]
     source_record_type_id: NotRequired[str]
-    permission_settings: NotRequired[RecordTypePermissionSettingsDto1Dict]
+    permission_settings: NotRequired[RecordTypePermissionSettingsDtoVariantZnhpzrDict]

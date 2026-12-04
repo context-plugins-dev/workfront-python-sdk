@@ -502,7 +502,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Permissions](workfront/apis/permissions.py)
 
 <details>
-<summary><code>def create_access_request(resource_type: str, resource_id: str, *, body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None, request_options: RequestOptionsOrDict | None = None) -> Any</code></summary>
+<summary><code>def create_access_request(resource_type: str, resource_id: str, *, body: CreateAccessRequestDto | CreateAccessRequestDtoDict | None = None, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]</code></summary>
 
 <dl>
 <dd>
@@ -527,7 +527,7 @@ Creates or updates an access request for the current user on the given resource.
 ```python
 try:
     response = client.permissions.create_access_request("some example string", "some example string")
-    # TODO: Handle 'response' of type Any
+    # TODO: Handle 'response' of type dict[str, Any]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateAccessRequestErrorBody
 ```
@@ -537,7 +537,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.permissions.create_access_request("some example string", "some example string")
-    # TODO: Handle 'response' of type Any
+    # TODO: Handle 'response' of type dict[str, Any]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateAccessRequestErrorBody
 ```
@@ -565,7 +565,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>Any</code> -- Created
+**OnSuccess**: <code>dict&#91;str, Any&#93;</code> -- Created
 
 **OnError**: <code>[ApiError](workfront/core/exceptions.py)&#91;[CreateAccessRequestErrorBody](workfront/errors/create_access_request_error.py)&#93;</code>
 
